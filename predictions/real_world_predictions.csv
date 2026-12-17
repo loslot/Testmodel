@@ -1,0 +1,5 @@
+Rainfall_mm,Temperature_Celsius,Fertilizer_Used,Irrigation_Used,predicted_yield,prediction_status
+600,27,1,1,6.239861725901659,ok
+350,31,0,0,2.370516757159847,ok
+820,22,1,0,6.039328423216496,ok
+450,29,0,1,4.030610701166756,ok

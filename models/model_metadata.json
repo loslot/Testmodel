@@ -1,0 +1,86 @@
+{
+  "created": "2026-11-10 03:59:21",
+  "task": "regression: predict crop yield in tons per hectare",
+  "dataset": "Agriculture Crop Yield (Kaggle, samuelotiattakorah)",
+  "selected_algorithm_type": "Linear models",
+  "selected_algorithm": "Linear Regression (OLS)",
+  "best_params": {},
+  "inputs_required": {
+    "Rainfall_mm": {
+      "type": "number",
+      "min": 100.00089622522204,
+      "max": 999.998098221668
+    },
+    "Temperature_Celsius": {
+      "type": "number",
+      "min": 15.000034141430271,
+      "max": 39.99999662316004
+    },
+    "Fertilizer_Used": {
+      "type": "number",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "Irrigation_Used": {
+      "type": "number",
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "inputs_not_used": [
+    "Region",
+    "Soil_Type",
+    "Crop",
+    "Weather_Condition",
+    "Days_to_Harvest"
+  ],
+  "engineered_features_used": false,
+  "equation": "Yield (t/ha) = 0.007 + 0.00500 x Rainfall_mm + 0.0199 x Temperature_Celsius + 1.500 x Fertilizer_Used + 1.200 x Irrigation_Used",
+  "rows_used": 999769,
+  "split": {
+    "train": 0.7,
+    "validation": 0.1,
+    "test": 0.2
+  },
+  "seed": 42,
+  "test_metrics": {
+    "MSE": 0.2509353608931369,
+    "MAE": 0.39955037496020923,
+    "RMSE": 0.5009344876260137,
+    "R2": 0.9123628619519213,
+    "Adjusted R2": 0.9123611087620969,
+    "Median absolute error": 0.337764264948196,
+    "Largest single error": 2.360446266184096
+  },
+  "test_95_confidence_intervals": {
+    "R2_95ci": [
+      0.9116759608310542,
+      0.9129861086932096
+    ],
+    "RMSE_95ci": [
+      0.49945942011952005,
+      0.5025635452821233
+    ],
+    "MAE_95ci": [
+      0.3983148249629283,
+      0.4008795462785125
+    ]
+  },
+  "stability_5_splits_R2_std": 0.0006796349459366336,
+  "ceiling_check_residual_model_R2": -4.420205970645519e-05,
+  "versions": {
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "joblib": "1.6.0"
+  },
+  "limitations": [
+    "Dataset looks synthetic (evenly spread inputs, anonymous regions, no country or year).",
+    "Not Cambodian data - retrain on local data before real farm advice.",
+    "Crop, soil, region and weather show no effect on yield in this dataset; this is a property of the dataset, not of real farming.",
+    "The Kaggle dataset license was not verified - check before redistribution or commercial use."
+  ]
+}
